@@ -1,0 +1,627 @@
+:root{
+  /* ===== Theme: Traditional Rich Gold (Binance-like) ===== */
+  --binance:  #F0B90B; /* Binance yellow */
+  --binance2: #D89A00;
+  --goldHi:   #FFE6A3;
+  --goldBg1:  #F6D36A;
+  --goldBg2:  #E3A81B;
+  --goldBg3:  #B97705;
+
+  /* Text (deep brown) */
+  --text: #231606;
+  --muted:#5A3E16;
+
+  /* Lines / borders */
+  --line: rgba(90, 62, 22, .20);
+
+  /* Surfaces */
+  --card:  rgba(255, 252, 235, .62);
+  --card2: rgba(255, 248, 216, .52);
+
+  /* Shadows */
+  --shadow: 0 18px 60px rgba(56, 28, 4, .22);
+
+  /* ✅ panel-bg 改成币安黄纯色 */
+  --panel-bg: var(--binance);
+
+  --radius: 16px;
+  --radius2: 22px;
+  --container: 1120px;
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Display", "SF Pro Text", Inter, Helvetica, Arial, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: var(--sans);
+  color: var(--text);
+  letter-spacing: .2px;
+
+  /* ✅ 整页背景：币安黄 */
+  background: var(--binance);
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.container{
+  width:min(var(--container), calc(100% - 48px));
+  margin-inline:auto;
+}
+
+/* Background FX */
+.bg-noise{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+.bg-orb{
+  position:fixed;
+  width:520px;
+  height:520px;
+  border-radius:999px;
+  filter: blur(50px);
+  opacity:.20;
+  pointer-events:none;
+}
+
+.orb-1{
+  left:-120px;
+  top:140px;
+  background: radial-gradient(circle at 30% 30%, rgba(240,185,11,.65), transparent 60%);
+}
+
+.orb-2{
+  right:-180px;
+  top:40px;
+  background: radial-gradient(circle at 30% 30%, rgba(185,119,5,.45), transparent 60%);
+}
+
+/* Header */
+.header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(12px);
+  background: var(--panel-bg);
+  border-bottom: 1px solid rgba(90, 62, 22, .26);
+  box-shadow: 0 10px 28px rgba(56, 28, 4, .12);
+}
+
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 16px 0;
+  gap: 18px;
+}
+
+/* Brand */
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
+
+.brand-mark{
+  width:14px;
+  height:14px;
+  border-radius:5px;
+  background: linear-gradient(135deg, var(--binance), var(--binance2));
+  box-shadow: 0 0 22px rgba(240,185,11,.30);
+}
+
+.brand-name{
+  font-weight: 800;
+  letter-spacing:.8px;
+}
+
+.brand-sub{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Nav */
+.nav{
+  display:flex;
+  gap: 18px;
+  color: rgba(35,22,6,.86);
+  font-size: 14px;
+}
+
+.nav a{
+  padding: 8px 10px;
+  border-radius: 10px;
+  transition: background .2s ease, color .2s ease;
+}
+
+.nav a:hover{
+  background: rgba(90,62,22,.09);
+  color: var(--text);
+}
+
+/* Buttons */
+.header-cta{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  cursor:pointer;
+  user-select:none;
+  transition:
+    transform .12s ease,
+    background .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease;
+  white-space:nowrap;
+  color: rgba(35,22,6,.90);
+}
+
+.btn:active{
+  transform: translateY(1px);
+}
+
+.btn-primary{
+  background: linear-gradient(135deg, rgba(240,185,11,.98), rgba(216,154,0,.98));
+  color:#231606;
+  box-shadow: 0 16px 44px rgba(154,101,22,.20);
+}
+
+.btn-primary:hover{
+  box-shadow: 0 16px 54px rgba(154,101,22,.26);
+}
+
+.btn-secondary{
+  background: rgba(255,255,255,.50);
+  border-color: var(--line);
+}
+
+.btn-secondary:hover{
+  background: rgba(255,255,255,.62);
+}
+
+.btn-ghost{
+  background: transparent;
+  border-color: rgba(90,62,22,.30);
+}
+
+.btn-ghost:hover{
+  background: rgba(90,62,22,.09);
+}
+
+/* Mobile nav toggle */
+.nav-toggle{
+  display:none;
+  width:42px;
+  height:38px;
+  border-radius: 12px;
+  border: 1px solid rgba(90,62,22,.26);
+  background: rgba(255,255,255,.42);
+  cursor:pointer;
+}
+
+.nav-toggle span{
+  display:block;
+  height:2px;
+  width:18px;
+  margin:4px auto;
+  background: rgba(35,22,6,.72);
+  border-radius: 2px;
+}
+
+/* =========================
+   Sections / blocks
+   ========================= */
+
+/* Base section spacing */
+.section{
+  padding: 72px 0;
+  /* ✅ section 也用币安黄，保持连贯 */
+  background-color: var(--binance);
+}
+
+/* #top = main golden panel */
+#top.section{
+  background: var(--panel-bg);
+  padding-top: 72px;
+  padding-bottom: 56px;
+}
+
+/* 内部的 #gallery / #community 是 div，不是 section
+   这里直接用 id，保证样式一定生效 */
+#gallery,
+#community{
+  background: transparent;
+  padding-top: 36px;
+  padding-bottom: 56px;
+}
+
+/* Layout for hero area inside #top */
+.hero-grid{
+  display:grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 28px;
+  align-items:center;
+}
+
+/* Kicker */
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(90,62,22,.24);
+  background: rgba(255,255,255,.50);
+  color: rgba(35,22,6,.78);
+  font-size: 13px;
+}
+
+.kicker .dot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background: var(--binance);
+  box-shadow: 0 0 18px rgba(240,185,11,.35);
+}
+
+h1{
+  margin: 14px 0 12px;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.6px;
+}
+
+/* ✅ 大口号特效 */
+.hero-slogan{
+  margin: 4px 0 18px;
+  font-size: clamp(22px, 3vw, 30px); /* 比副标题大一档 */
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #231606;
+  text-shadow:
+    0 0 12px rgba(255,255,255,.5),
+    0 3px 0 rgba(179,117,0,.7);
+  position: relative;
+  display: inline-block;
+}
+
+/* 轻微「呼吸」动画，让口号有点生命力，这个你不喜欢可以删掉 */
+.hero-slogan{
+  animation: slogan-pop 2.6s ease-in-out infinite;
+}
+
+@keyframes slogan-pop{
+  0%   { transform: translateY(0) scale(1);   }
+  50%  { transform: translateY(-1px) scale(1.02); }
+  100% { transform: translateY(0) scale(1);  }
+}
+
+/* ✅ 让副标题更大、更有个性 */
+.lead{
+  margin: 0 0 20px;
+  color: rgba(35,22,6,.82);
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 60ch;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Hero logo image (square) */
+.hero-logo{
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(90,62,22,.22);
+  box-shadow: var(--shadow);
+}
+
+/* ✅ 包裹 mainlogo 的容器，用来做相对定位 */
+.hero-logo-wrap{
+  position: relative;
+  display: inline-block;
+}
+
+/* ✅ 悬浮在 mainlogo 上的 token badge */
+.token-badge{
+  position: absolute;
+  top: -16px;                     /* 往图片上方“飘”一点 */
+  left: 50%;
+  transform: translateX(-50%);    /* 水平居中对齐图片 */
+  padding: 8px 18px;              /* 比原来大一点的内边距 */
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.65);
+  background: radial-gradient(circle at 0 0, rgba(255,255,255,.9), rgba(255,255,255,.6));
+  box-shadow:
+    0 12px 28px rgba(56,28,4,.38),
+    0 0 0 1px rgba(90,62,22,.24);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  cursor: pointer;
+  outline: none;
+  color: #231606;
+  font-family: var(--sans);
+  backdrop-filter: blur(10px);
+}
+
+/* 你现在把整串地址放在 label 里，就重点把它放大 */
+.token-badge-label{
+  font-size: 14px;                /* 原来 11px 左右，这里放大一些 */
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: rgba(35,22,6,.95);
+}
+
+/* 如果之后再拆成 label + value，可以保留这个 */
+.token-badge-value{
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* Hover 效果：轻微上浮 + 颜色强调 */
+.token-badge:hover{
+  transform: translateX(-50%) translateY(-1px);
+  box-shadow:
+    0 16px 34px rgba(56,28,4,.45),
+    0 0 0 1px rgba(154,101,22,.4);
+}
+
+/* 小屏上稍微再放大一点更容易点（可选） */
+@media (max-width: 980px){
+  .token-badge{
+    top: -12px;
+    padding: 9px 20px;
+  }
+
+  .token-badge-label{
+    font-size: 15px;
+  }
+}
+
+/* Section head (used in #community) */
+.section-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.section-head h2{
+  margin:0;
+  font-size: 28px;
+  letter-spacing: -0.4px;
+}
+
+.section-head p{
+  margin:0;
+  color: rgba(90,62,22,.82);
+  max-width: 68ch;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Community grid */
+.community{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.social{
+  padding: 18px;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(90,62,22,.22);
+  background: rgba(255,255,255,.52);
+  box-shadow: var(--shadow);
+  transition:
+    transform .12s ease,
+    background .2s ease,
+    border-color .2s ease;
+}
+
+.social:hover{
+  transform: translateY(-1px);
+  background: rgba(255,255,255,.70);
+  border-color: rgba(154,101,22,.24);
+}
+
+.social-title{
+  display:block;
+  font-weight:800;
+  margin-bottom: 6px;
+}
+
+.social-sub{
+  display:block;
+  color: rgba(90,62,22,.82);
+  font-size: 14px;
+}
+
+/* Gallery (4-panel) */
+#gallery .gallery-grid{
+  width:min(var(--container), calc(100% - 48px));
+  margin-inline:auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#gallery .gallery-tile{
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius2);
+  border: 1px solid rgba(90,62,22,.22);
+  background: rgba(255,255,255,.46);
+  box-shadow: var(--shadow);
+  aspect-ratio: 1 / 1;
+}
+
+#gallery .gallery-img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transform: scale(1.02);
+  transform-origin: center;
+  filter: contrast(1.02) saturate(1.03);
+}
+
+#gallery .gallery-tile::after{
+  content:"";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 50%, rgba(56,28,4,.28) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.06), rgba(90,62,22,.14));
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Footer */
+.footer{
+  padding: 32px 0 42px;
+  border-top: 1px solid rgba(90, 62, 22, .26);
+  /* ✅ header / footer 都走 panel-bg = 币安黄 */
+  background: var(--panel-bg);
+}
+
+.footer-inner{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap: 18px;
+  flex-wrap:wrap;
+}
+
+.footer-brand{
+  font-weight: 900;
+  letter-spacing:.8px;
+}
+
+.footer-sub{
+  color: rgba(90,62,22,.82);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.footer-legal{
+  text-align:right;
+  font-size: 13px;
+  color: rgba(90,62,22,.82);
+}
+
+.muted{
+  color: rgba(90,62,22,.78);
+  margin-top: 6px;
+}
+
+/* Toast */
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(90,62,22,.22);
+  background: rgba(255, 246, 222, .88);
+  backdrop-filter: blur(10px);
+  color: rgba(35,22,6,.88);
+  font-size: 13px;
+  opacity: 0;
+  pointer-events:none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.toast.show{
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Language switch */
+.lang-switch{
+  display:inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(90,62,22,.22);
+  background: rgba(255,255,255,.42);
+}
+
+.chip{
+  appearance:none;
+  border: 0;
+  background: transparent;
+  color: rgba(35,22,6,.78);
+  padding: 7px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor:pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.chip[aria-pressed="true"]{
+  background: rgba(240,185,11,.26);
+  color: rgba(35,22,6,.92);
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .hero-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .section-head{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .community{
+    grid-template-columns: 1fr;
+  }
+
+  .nav{
+    display:none;
+  }
+
+  .nav-toggle{
+    display:inline-block;
+  }
+
+  .header-cta{
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content:flex-end;
+  }
+
+  #gallery .gallery-grid{
+    grid-template-columns: 1fr;
+  }
+}
